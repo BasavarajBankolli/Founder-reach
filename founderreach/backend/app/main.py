@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routes import auth, matching, profile, startups
+from app.api.routes import auth, emails, matching, outreach, profile, startups
 from app.core.config import get_settings
 from app.services.llm_service import active_provider, ollama_available
 
@@ -12,6 +12,8 @@ app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(startups.router)
 app.include_router(matching.router)
+app.include_router(emails.router)
+app.include_router(outreach.router)
 
 
 @app.get("/health")

@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_app_password: str = ""
+    outbox_dir: str = "outbox"  # test emails are written here when SMTP is not configured
 
     # Matching weights (must sum to 1.0). Override via env: WEIGHT_SKILLS=0.4 ...
     weight_skills: float = 0.35
