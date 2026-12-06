@@ -2,13 +2,17 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Compass, LogOut, Sparkles, UserRound } from "lucide-react";
+import { Compass, KanbanSquare, LayoutDashboard, LogOut, Mail, Settings, Sparkles, UserRound } from "lucide-react";
 import { api, post } from "@/lib/api";
 
 const NAV = [
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/profile", label: "My Profile", icon: UserRound },
   { href: "/discover", label: "Discover Startups", icon: Compass },
   { href: "/matches", label: "Founder Matches", icon: Sparkles },
+  { href: "/studio", label: "Email Studio", icon: Mail },
+  { href: "/tracker", label: "Outreach Tracker", icon: KanbanSquare },
+  { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 export default function AppShell({ children }: { children: React.ReactNode }) {

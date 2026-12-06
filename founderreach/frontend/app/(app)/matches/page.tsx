@@ -42,7 +42,7 @@ export default function Matches() {
           {items.map(m => (
             <Card key={m.founder_id}>
               <div className="flex items-start justify-between gap-4">
-                <div><h2 className="font-semibold">{m.founder_name}</h2>
+                <div><Link href={`/founders/${m.founder_id}`} className="font-semibold hover:text-brand-700">{m.founder_name}</Link>
                   <p className="text-sm text-navy-500">{m.designation} · {m.startup_name} · {m.location}</p></div>
                 <div className="text-right"><p className="text-2xl font-semibold text-brand-700">{Math.round(m.score)}</p><p className="text-xs text-navy-500">of 100</p></div>
               </div>

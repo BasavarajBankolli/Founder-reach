@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault(); setErr(""); setBusy(true);
     try {
       await post(mode === "login" ? "/auth/login" : "/auth/signup", mode === "login" ? { email, password } : { email, password, name });
-      router.replace("/profile");
+      router.replace("/dashboard");
     } catch (x) { setErr((x as Error).message); } finally { setBusy(false); }
   }
   return (

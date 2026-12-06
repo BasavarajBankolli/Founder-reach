@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { Bookmark, BookmarkCheck, ExternalLink, MapPin, Search } from "lucide-react";
 import { api, post } from "@/lib/api";
@@ -60,7 +61,7 @@ export default function Discover() {
               <div className="flex flex-wrap gap-1.5"><Badge tone="indigo">{s.industry}</Badge><Badge>{s.stage === "unknown" ? "Stage unknown" : s.stage}</Badge></div>
               <p className="text-sm text-navy-700">{s.description}</p>
               <div className="text-sm"><p className="text-xs font-medium uppercase tracking-wide text-navy-500">Founders</p>
-                {s.founders.map(f => <p key={f.id}>{f.name} <span className="text-navy-500">· {f.designation}</span></p>)}</div>
+                {s.founders.map(f => <p key={f.id}><Link href={`/founders/${f.id}`} className="hover:text-brand-700">{f.name}</Link> <span className="text-navy-500">· {f.designation}</span></p>)}</div>
               <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-navy-500">
                 <span>Verified {s.last_verified_at ? new Date(s.last_verified_at).toLocaleDateString() : "unknown"}</span>
                 <a href={s.source_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-brand-600">Source <ExternalLink className="h-3 w-3" /></a>
