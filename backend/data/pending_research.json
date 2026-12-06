@@ -1,0 +1,19 @@
+{
+  "note": "Startups confirmed on the YC India SaaS list page (fetched 2026-12-06) whose founders are NOT yet collected. Not loaded into the DB until founder names and sources are verified.",
+  "list_page": "https://www.ycombinator.com/companies/industry/saas/india",
+  "candidates": [
+    {"name": "Peoplebox.ai", "yc_url": "https://www.ycombinator.com/companies/peoplebox", "location": "Bengaluru"},
+    {"name": "CompUp", "yc_url": "https://www.ycombinator.com/companies/compup", "location": "Bengaluru"},
+    {"name": "Fieldproxy", "yc_url": "https://www.ycombinator.com/companies/fieldproxy", "location": "Chennai"},
+    {"name": "Swipe", "yc_url": "https://www.ycombinator.com/companies/swipe-2", "location": "Hyderabad"},
+    {"name": "Writesonic", "yc_url": "https://www.ycombinator.com/companies/writesonic", "location": "New Delhi"},
+    {"name": "Volopay", "yc_url": "https://www.ycombinator.com/companies/volopay", "location": "Bengaluru"},
+    {"name": "OneFin", "yc_url": "https://www.ycombinator.com/companies/onefin", "location": "Bengaluru"},
+    {"name": "Cone", "yc_url": "https://www.ycombinator.com/companies/cone", "location": "Hyderabad"},
+    {"name": "SALT", "yc_url": "https://www.ycombinator.com/companies/salt", "location": "Bengaluru"},
+    {"name": "Kaagaz", "yc_url": "https://www.ycombinator.com/companies/kaagaz", "location": "Gurugram"},
+    {"name": "CORE (heysol)", "yc_url": "https://www.ycombinator.com/companies/heysol", "location": "Bengaluru"},
+    {"name": "RDash", "yc_url": "https://www.ycombinator.com/companies/rdash", "location": "Gurugram"}
+  ],
+  "seen_in_2023_press_but_current_status_unverified": ["ShortLoop", "Magik", "Qoohoo"]
+}

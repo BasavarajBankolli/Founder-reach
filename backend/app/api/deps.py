@@ -11,3 +11,11 @@ def current_user(fr_token: str | None = Cookie(default=None), db: Session = Depe
     if not user:
         raise HTTPException(401, "Not authenticated")
     return user
+
+
+def admin_user(user: User = Depends(current_user)) -> User:
+    from app.core.config import get_settings
+    admins = {e.strip().lower() for e in get_settings().admin_emails.split(",") if e.strip()}
+    if user.email.lower() not in admins:
+        raise HTTPException(403, "Admin only")
+    return user

@@ -1,0 +1,20 @@
+export type Profile = {
+  name: string; education: string[]; skills: string[]; languages: string[]; experience: string[];
+  projects: string[]; interests: string[]; industries: string[]; locations: string[];
+  desired_roles: string[]; career_goals: string;
+};
+export type Founder = { id: number; name: string; designation: string; linkedin_url: string; background: string;
+  public_email: string; email_status: string; source_url: string };
+export type Startup = { id: number; name: string; website: string; description: string; industry: string;
+  location: string; stage: string; funding_info: string; tech_stack: string[]; source_url: string;
+  last_verified_at: string | null; founders: Founder[] };
+export type Factor = { name: string; weight: number; score: number; evidence: string; unknown: boolean };
+export type Match = { founder_id: number; founder_name: string; designation: string; startup_id: number;
+  startup_name: string; industry: string; location: string; score: number; factors: Factor[];
+  unknown: string[]; explanation: string; email_status: string };
+export type Draft = { id: number; founder_id: number; founder_name: string; startup_name: string; subject: string;
+  body: string; status: string; generated_by: string; word_count: number; created_at: string; last_activity: string };
+export type DraftDetail = Draft & { events: { kind: string; detail: string; at: string }[] };
+export type Stats = { by_status: Record<string, number>; total: number; test_sends: number };
+export type FounderDetail = Founder & { last_verified_at: string | null; sources: { url: string; note: string }[]; startup: Startup & { sources?: { url: string; note: string }[] } };
+export type Health = { status: string; llm_provider: string; ollama_ready: boolean | null; smtp_configured: boolean };

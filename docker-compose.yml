@@ -24,9 +24,10 @@ services:
     volumes: [./outbox:/app/outbox]
     mem_limit: 512m
   frontend:
-    build: ./frontend
-    environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000   # baked in at build time
     depends_on: [backend]
     ports: ["3000:3000"]
     mem_limit: 512m

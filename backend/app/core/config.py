@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     secret_key: str = "dev-only-change-me"
     frontend_origin: str = "http://localhost:3000"
     access_token_minutes: int = 60 * 24
+    admin_emails: str = ""  # comma-separated; only these users may edit the startup DB
+    max_upload_bytes: int = 2 * 1024 * 1024
 
     llm_provider: str = "ollama"  # ollama | groq | none
     ollama_base_url: str = "http://localhost:11434"
@@ -23,6 +25,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_app_password: str = ""
+    outbox_dir: str = "outbox"  # test emails are written here when SMTP is not configured
 
     # Matching weights (must sum to 1.0). Override via env: WEIGHT_SKILLS=0.4 ...
     weight_skills: float = 0.35
