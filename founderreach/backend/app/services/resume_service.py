@@ -85,18 +85,33 @@ SYSTEM = ("You extract resume facts into JSON. Use ONLY text provided. If unsure
           "projects (list of short strings), interests (list).")
 
 
+def _union(a: list[str], b: list[str]) -> list[str]:
+    seen, out = set(), []
+    for x in a + b:
+        if x.lower() not in seen:
+            seen.add(x.lower()); out.append(x)
+    return out
+
+
 def parse_resume(data: bytes) -> tuple[ProfileData, str]:
+    """Regex is the reliable base. The LLM can only ADD to it; an empty or bad LLM answer never
+    removes anything (a 3B model returned empty skill lists in our own test)."""
     text = extract_text(data)
     sections = split_sections(text)
-    fallback = regex_extract(text, sections)
+    base = regex_extract(text, sections)
     try:
         raw, provider = llm_service.generate_json(SYSTEM, compact(sections), max_tokens=500)
-        extracted = ProfileData.model_validate({k: raw.get(k, v) for k, v in fallback.model_dump().items()
-                                                if k in ProfileData.model_fields})
-        # Safety: anything the LLM returns for skills/languages must literally appear in the resume
-        low = text.lower()
-        extracted.skills = [s for s in extracted.skills if s.lower() in low]
-        extracted.languages = [s for s in extracted.languages if s.lower() in low]
-        return extracted, provider
-    except (llm_service.LLMUnavailable, ValidationError, AttributeError, TypeError):
-        return fallback, "regex"
+        llm = ProfileData.model_validate({k: raw[k] for k in ProfileData.model_fields if k in raw})
+    except (llm_service.LLMUnavailable, ValidationError, AttributeError, TypeError, KeyError):
+        return base, "regex"
+    low = text.lower()
+    merged = base.model_copy()
+    # skills/languages must literally appear in the resume
+    merged.skills = _union(base.skills, [s for s in llm.skills if s.lower() in low])
+    merged.languages = _union(base.languages, [s for s in llm.languages if s.lower() in low])
+    # free-text fields: prefer the LLM only if it returned something
+    for f in ("education", "experience", "projects", "interests"):
+        if getattr(llm, f):
+            setattr(merged, f, getattr(llm, f))
+    merged.name = base.name or llm.name
+    return ProfileData.model_validate(merged.model_dump()), provider

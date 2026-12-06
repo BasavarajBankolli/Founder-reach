@@ -105,3 +105,10 @@ def test_founder_crud_and_email_status_constraint(client, monkeypatch):
     assert client.get(f"/founders/{fid}").json()["startup"]["name"] == "TestCo"
     assert client.delete(f"/founders/{fid}").status_code == 204
     get_settings.cache_clear()
+
+
+def test_empty_llm_answer_never_erases_regex_results(monkeypatch):
+    """Regression from our own Ollama test: the 3B model returned empty skill lists."""
+    monkeypatch.setattr(llm_service, "generate_json", lambda *a, **k: ({"skills": [], "languages": []}, "ollama"))
+    prof, method = resume_service.parse_resume(make_pdf())
+    assert method == "ollama" and "Python" in prof.languages and "Docker" in prof.skills
