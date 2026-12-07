@@ -13,7 +13,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
       headers: isForm ? init.headers : { "Content-Type": "application/json", ...init.headers },
     });
   } catch {
-    throw new ApiError(0, "Cannot reach the server. Is the backend running?");
+    throw new ApiError(0, "Cannot reach the server. Is the backend running? (Run: docker compose logs backend --tail 30)");
   }
   if (!res.ok) {
     let msg = res.statusText;

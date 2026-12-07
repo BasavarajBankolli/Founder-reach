@@ -42,6 +42,7 @@ def save_profile(body: ProfileData, user: User = Depends(current_user), db: Sess
     p.data = body.model_dump(); p.approved = True
     db.flush()
     p.skills.clear()
+    db.flush()   # run the DELETEs first, otherwise re-saving the same skill names hits the unique constraint
     seen = set()
     for kind, names in (("skill", body.skills), ("language", body.languages)):
         for n in names:

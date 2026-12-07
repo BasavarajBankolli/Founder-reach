@@ -112,3 +112,26 @@ def test_empty_llm_answer_never_erases_regex_results(monkeypatch):
     monkeypatch.setattr(llm_service, "generate_json", lambda *a, **k: ({"skills": [], "languages": []}, "ollama"))
     prof, method = resume_service.parse_resume(make_pdf())
     assert method == "ollama" and "Python" in prof.languages and "Docker" in prof.skills
+
+
+def test_saving_profile_twice_with_same_skills_works(client):
+    """Regression: the second save crashed (500) because new skill rows were inserted before old ones were deleted."""
+    login(client)
+    body = {"name": "A", "skills": ["Docker", "Git"], "languages": ["Python", "Go"]}
+    assert client.put("/profile", json=body).status_code == 200
+    assert client.put("/profile", json=body).status_code == 200
+    r = client.put("/profile", json={**body, "skills": ["Docker"], "languages": []})
+    assert r.status_code == 200 and r.json()["profile"]["skills"] == ["Docker"]
+    assert client.get("/profile").json()["profile"]["languages"] == []
+
+
+def test_server_errors_are_json_with_cors_headers(client, monkeypatch):
+    from app.api.routes import profile as prof
+    monkeypatch.setattr(prof, "ProfileData", None)   # force an unexpected crash inside a route
+    from fastapi.testclient import TestClient
+    from app.main import app
+    c = TestClient(app, raise_server_exceptions=False)
+    login(c)
+    r = c.get("/profile", headers={"Origin": "http://localhost:3000"})
+    assert r.status_code == 500 and "Internal server error" in r.json()["detail"]
+    assert r.headers.get("access-control-allow-origin") == "http://localhost:3000"
