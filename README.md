@@ -89,7 +89,7 @@ scripts/        test-ollama.ps1
 
 ## Data
 
-The seed database currently holds **3 startups and 7 founders**, each with source URLs and a verification date. Every founder email is `unknown`: no email was found on an official page, and none was guessed. See `METHODOLOGY.md` for how it was sourced and what is missing.
+The seed database currently holds **7 startups and 15 founders**, each with source URLs and a verification date, read from public Y Combinator pages. One shared company email alias (`founders@lab0.ai`, published by Lab0) is stored; every other founder email is `unknown`, and none was guessed. See `METHODOLOGY.md` for how it was sourced and what is missing.
 
 To reset the database: `docker compose down -v` then `docker compose up --build`.
 

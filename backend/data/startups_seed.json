@@ -11,9 +11,18 @@
     "source_url": "https://www.ycombinator.com/companies/clueso",
     "verified_on": "2026-12-06",
     "sources": [
-      ["https://www.ycombinator.com/companies/clueso", "YC directory: description, batch, location, team size, founders"],
-      ["https://www.clueso.io/blog-posts/announcing-our-seed-funding", "Company blog: seed funding announcement"],
-      ["https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/", "News headline on later funding (headline only was read)"]
+      [
+        "https://www.ycombinator.com/companies/clueso",
+        "YC directory: description, batch, location, team size, founders"
+      ],
+      [
+        "https://www.clueso.io/blog-posts/announcing-our-seed-funding",
+        "Company blog: seed funding announcement"
+      ],
+      [
+        "https://siliconangle.com/2026/10/13/business-video-automation-startup-clueso-raises-10m-to-kill-off-manual-production-processes/",
+        "News headline on later funding (headline only was read)"
+      ]
     ],
     "founders": [
       {
@@ -48,9 +57,18 @@
     "source_url": "https://www.ycombinator.com/companies/drdroid",
     "verified_on": "2026-12-06",
     "sources": [
-      ["https://www.ycombinator.com/companies/industry/saas/india", "YC list page: description, location, team size"],
-      ["https://www.ycombinator.com/companies/drdroid/jobs", "YC page: founders, batch W23"],
-      ["https://jobs.accel.com/companies/doctor-droid", "Accel job board: stage listed as Seed"]
+      [
+        "https://www.ycombinator.com/companies/industry/saas/india",
+        "YC list page: description, location, team size"
+      ],
+      [
+        "https://www.ycombinator.com/companies/drdroid/jobs",
+        "YC page: founders, batch W23"
+      ],
+      [
+        "https://jobs.accel.com/companies/doctor-droid",
+        "Accel job board: stage listed as Seed"
+      ]
     ],
     "founders": [
       {
@@ -79,8 +97,14 @@
     "source_url": "https://www.ycombinator.com/companies/industry/india",
     "verified_on": "2026-12-06",
     "sources": [
-      ["https://www.ycombinator.com/companies/industry/india", "YC list page: description, active status, location"],
-      ["https://news.ventureintelligence.com/private-equity/y-combinator-selects-12-indian-startups-for-winter-2023-cohort", "Press report (2023) naming the founders"]
+      [
+        "https://www.ycombinator.com/companies/industry/india",
+        "YC list page: description, active status, location"
+      ],
+      [
+        "https://news.ventureintelligence.com/private-equity/y-combinator-selects-12-indian-startups-for-winter-2023-cohort",
+        "Press report (2023) naming the founders"
+      ]
     ],
     "founders": [
       {
@@ -94,6 +118,204 @@
         "designation": "Founder",
         "background": "unknown",
         "source_url": "https://news.ventureintelligence.com/private-equity/y-combinator-selects-12-indian-startups-for-winter-2023-cohort"
+      }
+    ]
+  },
+  {
+    "name": "Lab0",
+    "website": "https://lab0.ai",
+    "description": "Builds agentic systems that automate enterprise software implementation (ERP and similar rollouts), aiming to cut deployments from months to weeks. Its YC page lists open roles in engineering, marketing and sales.",
+    "industry": "SaaS / Enterprise AI",
+    "location": "Bengaluru",
+    "stage": "unknown",
+    "funding_info": "Y Combinator, Spring 2026 batch.",
+    "tech_stack": [],
+    "source_url": "https://www.ycombinator.com/companies/lab0",
+    "verified_on": "2026-12-07",
+    "sources": [
+      [
+        "https://www.ycombinator.com/companies/lab0",
+        "YC company page: description, batch, team size, founders, open roles"
+      ],
+      [
+        "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+        "YC launch post: founder LinkedIn links and published contact alias"
+      ],
+      [
+        "https://www.ycombinator.com/companies/industry/saas/india",
+        "YC India SaaS list page"
+      ]
+    ],
+    "founders": [
+      {
+        "name": "Onkar Borade",
+        "designation": "Founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/onkar-borade/",
+        "background": "Computer science graduate of IIT Bombay; says he saw the implementation problem first-hand inside Oracle, where the implementation team was larger than the dev team (per YC launch post).",
+        "public_email": "founders@lab0.ai",
+        "email_status": "published",
+        "source_url": "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+        "sources": [
+          [
+            "https://www.ycombinator.com/founders/2088764-onkar-borade",
+            "YC founder profile"
+          ],
+          [
+            "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+            "Launch post: LinkedIn link; founders@lab0.ai is a shared alias for all three founders"
+          ]
+        ]
+      },
+      {
+        "name": "Lakshya Gupta",
+        "designation": "Co-founder & CTO",
+        "linkedin_url": "https://www.linkedin.com/in/lakshya-gupta-0030771ba/",
+        "background": "IIT Bombay computer science graduate; previously a founding engineer at Emergent (YC S24), where he led integrations, evals and deployments (per YC profile and launch post).",
+        "public_email": "founders@lab0.ai",
+        "email_status": "published",
+        "source_url": "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+        "sources": [
+          [
+            "https://www.ycombinator.com/founders/881443-lakshya-gupta",
+            "YC founder profile"
+          ],
+          [
+            "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+            "Launch post: LinkedIn link; founders@lab0.ai is a shared alias for all three founders"
+          ]
+        ]
+      },
+      {
+        "name": "Sujay Srivastava",
+        "designation": "Founder",
+        "linkedin_url": "https://www.linkedin.com/in/sujaysriv/",
+        "background": "Quantum computing graduate of IIT Madras; previously worked on an AI startup for banking and financial services (per YC profile and launch post).",
+        "public_email": "founders@lab0.ai",
+        "email_status": "published",
+        "source_url": "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+        "sources": [
+          [
+            "https://www.ycombinator.com/founders/2014953-sujay-srivastava",
+            "YC founder profile"
+          ],
+          [
+            "https://www.ycombinator.com/launches/QQr-lab0-ai-fde-for-enterprise-software",
+            "Launch post: LinkedIn link; founders@lab0.ai is a shared alias for all three founders"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Peoplebox.ai",
+    "website": "https://www.peoplebox.ai",
+    "description": "AI-native talent platform for hiring and people management, including an AI recruiter that screens and interviews candidates; the company says it is used by 500+ companies.",
+    "industry": "HR Tech / SaaS",
+    "location": "Bengaluru",
+    "stage": "unknown",
+    "funding_info": "Y Combinator, Summer 2022 batch.",
+    "tech_stack": [],
+    "source_url": "https://www.ycombinator.com/companies/peoplebox",
+    "verified_on": "2026-12-07",
+    "sources": [
+      [
+        "https://www.ycombinator.com/companies/peoplebox",
+        "YC company page: description, batch, team size, founders"
+      ],
+      [
+        "https://www.ycombinator.com/companies/industry/saas/india",
+        "YC India SaaS list page"
+      ]
+    ],
+    "founders": [
+      {
+        "name": "Abhinav Chugh",
+        "designation": "Co-founder & CEO",
+        "linkedin_url": "https://www.linkedin.com/in/abhinavchugh/",
+        "background": "B.Tech from IIT Delhi and MBA from UCD Smurfit; previously co-founded VideoCrisp, a cloud video-creation platform in Dublin, and built Waybiz, a B2B trust marketplace (per YC profile).",
+        "source_url": "https://www.ycombinator.com/founders/213135-abhinav-chugh",
+        "sources": [
+          [
+            "https://www.ycombinator.com/founders/213135-abhinav-chugh",
+            "YC founder profile"
+          ],
+          [
+            "https://www.ycombinator.com/companies/peoplebox",
+            "YC company page: LinkedIn link in its link row"
+          ]
+        ]
+      },
+      {
+        "name": "Alagu M",
+        "designation": "Co-founder",
+        "background": "Engineering degree from NIT Trichy; previously co-founded Askmile and Markupwand (YC S22) and led product at Practo (per YC profile).",
+        "source_url": "https://www.ycombinator.com/founders/551-alagu-m"
+      }
+    ]
+  },
+  {
+    "name": "Hiration",
+    "website": "https://www.hiration.com/",
+    "description": "Resume and job-search platform for job seekers: resume building, cover letters, LinkedIn updates, interview preparation, and a planned recruitment marketplace.",
+    "industry": "Recruiting / SaaS",
+    "location": "New Delhi",
+    "stage": "unknown",
+    "funding_info": "Y Combinator, Winter 2020 batch.",
+    "tech_stack": [],
+    "source_url": "https://www.ycombinator.com/companies/hiration",
+    "verified_on": "2026-12-07",
+    "sources": [
+      [
+        "https://www.ycombinator.com/companies/hiration",
+        "YC company page: description, batch, team size, founder"
+      ],
+      [
+        "https://www.ycombinator.com/companies/industry/saas/india",
+        "YC India SaaS list page"
+      ]
+    ],
+    "founders": [
+      {
+        "name": "Anish Raj Sikka",
+        "designation": "Founder",
+        "background": "B.Tech from IIT Delhi and MBA from IIM Calcutta; worked as a BCG consultant, then joined the founding team of hospitality startup ZO Rooms, which was acquired (per YC profile).",
+        "source_url": "https://www.ycombinator.com/founders/178141-anish-raj-sikka"
+      }
+    ]
+  },
+  {
+    "name": "CORE",
+    "website": "https://getcore.me",
+    "description": "Open-source, self-hostable AI personal assistant that learns your context, connects to your apps and acts on your behalf proactively.",
+    "industry": "Developer Tools / Generative AI",
+    "location": "Bengaluru",
+    "stage": "unknown",
+    "funding_info": "Y Combinator, Summer 2023 batch.",
+    "tech_stack": [],
+    "source_url": "https://www.ycombinator.com/companies/heysol",
+    "verified_on": "2026-12-07",
+    "sources": [
+      [
+        "https://www.ycombinator.com/companies/heysol",
+        "YC company page: description, batch, team size, founders, GitHub link"
+      ],
+      [
+        "https://www.ycombinator.com/companies/industry/saas/india",
+        "YC India SaaS list page"
+      ]
+    ],
+    "founders": [
+      {
+        "name": "Manik Aggarwal",
+        "designation": "Founder",
+        "background": "Former Senior Product Manager at Velocity, where he grew Velocity Insights from zero to 1,500 companies; earlier a data scientist at American Express building credit-risk models (per YC profile).",
+        "source_url": "https://www.ycombinator.com/founders/983234-manik-aggarwal"
+      },
+      {
+        "name": "Manoj Koncha",
+        "designation": "Founder",
+        "background": "Engineering leader with 7+ years of experience; led data engineering and backend teams at Velocity and Emtropy Labs, built high-volume data pipelines and an NLP model for recruitment (per YC profile).",
+        "source_url": "https://www.ycombinator.com/founders/1314855-manoj-koncha"
       }
     ]
   }
