@@ -34,7 +34,7 @@
 - Syntax check and MX check (`backend/app/services/email_checks.py`, run with `python -m scripts.email_checks`), with unit tests. The code returns `mx_ok` at best. It never reports "verified", because a domain accepting mail does not prove a mailbox exists.
 - Common address patterns (`first@`, `first.last@`, and so on) can be generated for display, labelled as guesses, and are never saved.
 
-**Result on my sample:** TODO_PASTE_MX_RESULT
+**Result on my sample:** On 7 December 2026 I ran the MX check on the 6 startups with a known website (Mantys was skipped because its website is unknown). All 6 domains have mail servers: five (Clueso, DrDroid, Lab0, Peoplebox.ai, Hiration) use Google's mail servers, and CORE (getcore.me) uses an Amazon inbound-mail service. This shows those domains accept email. It does **not** show that any founder's mailbox exists: I checked no founder address, because the only published address is Lab0's shared alias, and I ran no mailbox-level verification.
 
 **Proposed (not built)**
 1. Identify the founder from an official page or accelerator listing.
@@ -108,7 +108,7 @@ Why: FastAPI and Postgres are what I know best; Docker makes the setup reproduci
 - Not deployed to a public URL.
 - Tests ran on Linux during development; the Docker run was on my Windows machine.
 
-**Not yet verified by me:** real Gmail SMTP delivery (tests use a fake SMTP server), the AI resume path end to end with the local model (tests use a mocked model, apart from one real JSON call), and the MX checks against real domains.
+**Not yet verified by me:** real Gmail SMTP delivery (tests use a fake SMTP server) and the AI resume path end to end with the local model (tests use a mocked model, apart from one real JSON call).
 
 **Cut on purpose:** hosted deployment, charts, semantic matching, real founder emailing (forbidden by the brief), open and reply tracking (the app cannot know them, so "Contacted" and "Replied" are statuses I set myself).
 
