@@ -19,7 +19,7 @@
 
 **What I actually collected: 7 startups and 15 founders** (Clueso, DrDroid, Mantys, Lab0, Peoplebox.ai, Hiration, CORE). I read each company page individually and kept only what a page stated. A further 9 startups are confirmed on YC's India SaaS list (name, location) but have no founder data yet; they sit in `backend/data/pending_research.json` and are **not** loaded. Four companies on that list are marked acquired and were excluded. Three more names from a 2023 press article were left out because I could not confirm they are still operating.
 
-**Selection criteria.** Based in India; early-stage or growing; B2B, AI, SaaS or developer tools (the kind of engineering team I would want to join); listed as active; at least one founder named on a source page.
+**Selection criteria: why these are companies I would want to work at.** I wanted places where a junior engineer works close to the founders and owns real product. So I filtered for: based in India; early-stage with small teams, as listed on their YC pages; B2B, AI, SaaS or developer-tool products, which suit a backend and data skill set (Python, Go, PostgreSQL); listed as active; founders named on a source page; and, where visible, signs of hiring (Lab0 and DrDroid list open roles on YC). I also deliberately included hiring and career-tech companies (Peoplebox.ai, Hiration) because that is the space this role works in. These are my own criteria applied to public information. I did not judge culture, pay or growth, because the sources do not show them.
 
 **Coverage.** Six startups in Bengaluru and one in New Delhi. SaaS, enterprise AI, HR tech and recruiting, developer tools and generative AI. No fintech, and nothing from Mumbai, Hyderabad, Pune or Gurugram yet. This is a real gap.
 
@@ -78,7 +78,7 @@ These are scenarios, not results. The free path (published emails plus my own sy
 - **My own test:** one request to the local model took 21.1 seconds including the first model load, and returned valid JSON, but with **empty** skill and language lists on text that clearly named four skills. That finding led to the design in which regex extraction is the base and the model can only add to it, and every skill it adds must literally appear in the resume. A regression test covers this.
 - **Resume reading:** PyMuPDF for text, regex section splitting, and only a compact slice (about 2,000 characters) sent to the model, once per upload.
 - **Other libraries:** FastAPI, SQLAlchemy, Alembic, Pydantic, bcrypt, PyJWT, httpx, dnspython, pytest; Next.js, React, Tailwind CSS, lucide-react.
-- **Development:** I used Claude (Anthropic) as an AI coding assistant to plan, write and test code. I reviewed the output, ran it with Docker Compose on my Windows laptop, and I am responsible for the decisions.
+- **Development:** I used Claude (Anthropic) as an AI coding assistant throughout: to plan the architecture and milestones, write the backend, frontend and tests, research the startup data and vendor prices with web search, and draft these documents. I ran every milestone on my Windows laptop with Docker Compose, tested the screens by hand, and fed back what failed. Manual testing found problems the automated suite had missed: re-saving an approved profile crashed the server (fixed, with a regression test), and bookmarks did nothing visible (now saved startups sort first and can be filtered). I reviewed the data and the decisions, and I am responsible for them.
 
 ## Tech stack and architecture
 
@@ -96,7 +96,7 @@ Why: FastAPI and Postgres are what I know best; Docker makes the setup reproduci
 
 ## Limitations and trade-offs
 
-**Works (tested):** sign up and login; CV upload and review; profile approval; startup search and filters; ranked matches with evidence; founder pages with sources; email generation with validation and template fallback; edit, save, copy, preview, regenerate; test-send locked to my own address (through Gmail SMTP when configured, otherwise written to a local outbox file); tracker with manual statuses; migrations; 51 backend tests including one that walks the whole user journey.
+**Works (tested):** sign up and login; CV upload and review; profile approval; startup search and filters; ranked matches with evidence; founder pages with sources; email generation with validation and template fallback; edit, save, copy, preview, regenerate; test-send locked to my own address (through Gmail SMTP when configured, otherwise written to a local outbox file); tracker with manual statuses; migrations; 54 backend tests including one that walks the whole user journey.
 
 **Does not work or is missing**
 - The database has only 7 startups and 15 founders, mostly in Bengaluru, with one shared published email alias, four LinkedIn URLs, no tech stacks, and mostly unknown stages.
@@ -104,7 +104,7 @@ Why: FastAPI and Postgres are what I know best; Docker makes the setup reproduci
 - Mantys's founder names rest on a 2023 press report.
 - Email discovery and mailbox verification are described, not built into the app; only syntax and MX checks exist.
 - The local 3B model is unreliable for extraction; AI output needs human review.
-- The frontend has been type-checked and built, and I exercised the main flow by hand locally in Docker, but it has no automated UI tests.
+- The frontend has been type-checked and built, and I walked through every page by hand locally in Docker (the checklist is in `TESTING.md`), but it has no automated UI tests.
 - Not deployed to a public URL.
 - Tests ran on Linux during development; the Docker run was on my Windows machine.
 
@@ -115,6 +115,8 @@ Why: FastAPI and Postgres are what I know best; Docker makes the setup reproduci
 ## Beyond the product
 
 *All of this is proposed; none is built.*
+
+- **How this goes beyond Mapped:** Mapped serves investment banking. This version targets Indian startups, where founders can be reached directly and one short, honest email beats volume. What I built differently: every fact carries a source and unknown stays unknown, scores are explainable down to the evidence line, and the send step is locked to the user's own address. The ideas below are what I would add next.
 
 - **Follow-up sequences:** suggest a follow-up date and a short second email, and stop when I mark a reply.
 - **Hiring-signal detection:** read public careers and job pages (for example a startup's YC jobs page) and boost companies that are hiring for my target role.

@@ -8,6 +8,20 @@ FounderReach is a cold-emailing tool for job seekers who want to work at Indian 
 
 Methodology (approach, data sourcing, email-finding method, costs, limitations): see [`METHODOLOGY.md`](METHODOLOGY.md).
 
+**Hosted link:** none. The brief allows a repository with clear setup steps, so the app runs locally with Docker (see "Run it" below).
+
+## Try it in 5 minutes (for reviewers)
+
+No AI model, API key or Gmail account is needed. After `docker compose up --build`:
+
+1. Open <http://localhost:3000> and create an account.
+2. My Profile: upload any text-based PDF resume, or type a few skills and an industry. Review the fields and click **Approve & save profile**.
+3. Founder Matches: click **Run matching**. Each score shows its evidence and flags unknown data.
+4. Open a founder (for example Onkar Borade at Lab0), then **Write email**. Edit it and click **Send test to myself**.
+5. See the result: `Get-ChildItem .\outbox` lists the `.eml` file, and its `To:` line is your own address. The Outreach Tracker shows the draft as "Test sent".
+
+`TESTING.md` maps every requirement to the test that checks it, and lists what is not verified.
+
 ## What it does
 
 | Step | Where | Notes |
@@ -25,7 +39,7 @@ Also: Discover Startups (search, filters, bookmarks), Dashboard, Settings.
 Needs: Docker Desktop (running). Optional: Ollama, for local AI features.
 
 ```powershell
-git clone <your-repo-url> founderreach
+git clone https://github.com/BasavarajBankolli/Founder-reach
 cd founderreach
 Copy-Item .env.example .env
 python -c "import secrets;print(secrets.token_urlsafe(48))"
@@ -42,17 +56,78 @@ The first build takes several minutes. Then open <http://localhost:3000>. API do
 
 The app works with no AI model and no email credentials. Without them it uses rule-based resume parsing, template emails, and saves test emails as `.eml` files in the `outbox` folder.
 
-### Optional: local AI model (no API key)
+### Optional: local AI model with Ollama (no API key)
 
-Ollama runs natively on Windows, not in Docker, to save memory. The backend reaches it at `host.docker.internal:11434`.
+The app works fully without this. With Ollama running, the app also uses a small open model (`qwen2.5:3b`) to help read resumes, write clearer match explanations, and draft emails. Without it, it uses rule-based parsing and template emails, and tells you which one was used.
+
+Needs: Windows, 8 GB RAM is enough (CPU only, no GPU), and about 2 GB of free disk for the model. Ollama runs directly on Windows, not inside Docker, to save memory. The backend container reaches it at `host.docker.internal:11434` (already set in `.env.example`).
+
+**1. Download and install Ollama**
+
+Either download the installer from <https://ollama.com/download/windows> and run it, or use PowerShell:
 
 ```powershell
-# install from https://ollama.com/download/windows, then in a NEW PowerShell window:
+winget install Ollama.Ollama
+```
+
+Then **close PowerShell and open a new window**, so it can find the new command, and check it:
+
+```powershell
+ollama --version
+```
+
+If it says the command is not recognised, Ollama is probably installed but not on the PATH for this window:
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" --version
+$env:Path += ";$env:LOCALAPPDATA\Programs\Ollama"
+```
+
+**2. Download the model and test it**
+
+From the project folder:
+
+```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\scripts\test-ollama.ps1
 ```
 
-The script pulls `qwen2.5:3b` (about 1.9 GB) and checks it returns valid JSON. Model, context size (2048) and temperature (0.4) are set in `.env`. If Docker cannot reach Ollama, run `$env:OLLAMA_HOST="0.0.0.0"; ollama serve` and check <http://localhost:8000/health>.
+The first line only lets scripts run in this window (Windows blocks unsigned scripts by default); it changes nothing permanently. The script downloads `qwen2.5:3b` (about 1.9 GB, one time), sends one test request, and prints the answer, the seconds taken, and `Valid JSON: YES`. The first call is slow (about 20 seconds on a laptop CPU) because the model has to load into memory.
+
+You can also do it by hand:
+
+```powershell
+ollama pull qwen2.5:3b
+ollama run qwen2.5:3b "Say hello in five words"
+```
+
+A small model sometimes returns empty skill lists in the test. That is expected, and the app is built for it: rule-based extraction is the base and the model can only add to it.
+
+**3. Keep Ollama running**
+
+Leave Ollama running (its icon sits in the Windows system tray), then start the app with `docker compose up --build`.
+
+**4. Check the app can reach it**
+
+Open <http://localhost:8000/health>. You want `"llm_provider":"ollama"` and `"ollama_ready":true`. The Settings page in the app shows the same: "Ollama (local model ready)".
+
+**Troubleshooting**
+
+| Problem | Fix |
+|---|---|
+| `ollama_ready` is `false` while Ollama is running | Docker cannot reach Ollama. Quit Ollama from the system tray, then run `$env:OLLAMA_HOST="0.0.0.0"; ollama serve` and leave that window open. Recheck `/health`. This makes Ollama listen on your whole network, so close it when you are done. If Windows asks about network access, allow it on private networks only |
+| Model not found | Run `ollama pull qwen2.5:3b` again |
+| Very slow, or a timeout | Normal on CPU: drafts can take tens of seconds. Raise `LLM_TIMEOUT_SECONDS` in `.env` if needed |
+| Out of memory or the laptop freezes | Close other apps. Create `C:\Users\<you>\.wslconfig` containing `[wsl2]` and `memory=3GB` to cap Docker, then restart Docker Desktop. Do not use a model larger than 3B on 8 GB |
+| You want no AI at all | Set `LLM_PROVIDER=none` in `.env` |
+
+After editing `.env`, apply it with:
+
+```powershell
+docker compose up -d --force-recreate backend
+```
+
+To try a different model, `ollama pull <name>`, set `OLLAMA_MODEL=<name>` in `.env`, and recreate the backend as above. Context size (`OLLAMA_NUM_CTX=2048`) and temperature (`LLM_TEMPERATURE=0.4`) are in `.env` too.
 
 ### Optional: real test emails through Gmail
 

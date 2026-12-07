@@ -1,6 +1,6 @@
 # Testing: how each requirement is checked
 
-Run the automated suite: `cd backend; python -m pytest -q` (52 tests, all passing at submission). Items marked **manual** need a person at a browser; items marked **not verified** have no test and no evidence.
+Run the automated suite: `cd backend; python -m pytest -q` (54 tests, all passing at submission). Items marked **manual** need a person at a browser; items marked **not verified** have no test and no evidence.
 
 ## Requirements from the Proofr brief
 
@@ -40,7 +40,7 @@ Start fresh: `docker compose down -v` then `docker compose up --build`. Tick eac
 3. My Profile: choose a `.txt` file. Expect "Only PDF files are accepted".
 4. Upload your real resume (PDF). Check every extracted field against the PDF. Fix anything wrong, add industries, locations and roles, then Approve & save. The badge should turn green.
 5. Reload the page: your saved profile should still be there.
-6. Discover Startups: you should see 7 startups. Search "hiring", filter by industry, filter skill "Python". Bookmark one, reload, and confirm the bookmark stays.
+6. Discover Startups: you should see 7 startups. Search "hiring", filter by industry, filter skill "Python". Bookmark one: its card should jump to the top and the header should say "1 saved". Click "Saved only (1)": only that card remains. Bookmark a second one: both are listed first. Reload: bookmarks and ordering persist. Remove a bookmark: the card drops back into name order. With nothing saved, "Saved only" shows "No saved startups here".
 7. Founder Matches: click Run matching. Check that the order makes sense for your profile, that every factor has an evidence line, and that the scores are between 0 and 100.
 8. Click "Write a clearer explanation" on one match. Expect either a short sentence or the rule-built one, and a label saying which wrote it.
 9. Open a founder page (try Onkar Borade at Lab0). Check the background, LinkedIn, sources and email status match what YC shows. Check a founder with unknown data shows "Unknown".
@@ -60,4 +60,4 @@ cd ..
 git ls-files | Select-String -Pattern "^\.env$|node_modules|pytest_cache|__pycache__"
 Select-String -Path METHODOLOGY.md -Pattern "TODO"
 ```
-The first command should end with `52 passed`. The second and third should print nothing.
+The first command should end with `54 passed`. The second and third should print nothing.
